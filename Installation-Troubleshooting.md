@@ -5,4 +5,4 @@ sudo apt-get install libcurl4-gnutls-dev libxml2-dev libssl-dev
 ```
 
 ## OS X
-If you get an error when compiling L0Learn and the end of the error log mentions "ld: library not found for -lgfortran", you can refer to [this page](http://thecoatlessprofessor.com/programming/rcpp-rcpparmadillo-and-os-x-mavericks-lgfortran-and-lquadmath-error/) for the solution.
+If you get an error when compiling L0Learn and the end of the error log mentions "ld: library not found for -lgfortran", please refer to [this page](http://thecoatlessprofessor.com/programming/rcpp-rcpparmadillo-and-os-x-mavericks-lgfortran-and-lquadmath-error/) for a potential solution.
