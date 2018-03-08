@@ -38,7 +38,7 @@ library(L0Learn)
 ```
 For this example, we are going to fit an L0-regularized model with CD and signal the algorithm to stop when the support size reaches 50. This can be done by executing:
 ```R
-fit = L0Learn.fit(X, y, Loss="SquaredError", Penalty="L0", Algorithm="CD")
+fit = L0Learn.fit(X, y, Loss="SquaredError", Penalty="L0", Algorithm="CD", MaxSuppSize=50)
 ```
 This will generate solutions for a sequence of Lambda values. To view the path of Lambda values along with the associated support sizes, we execute:
 ```R
