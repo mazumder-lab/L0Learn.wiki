@@ -3,14 +3,7 @@ The main function in L0Learn is the `fit` function which has the following inter
 L0Learn.fit(X,y, Loss="SquaredError", Penalty="L0", Algorithm="CD", MaxSuppSize=100, NLambda=100)
 ```
 * **X** is the data matrix and **y** is the response vector
-* **Loss** specifies the loss function. L0Learn currently supports the following problems:
-
-    | Problem  | Loss |
-    | ------------- | ------------- |
-    |  Linear Regression | SquaredError  |
-    | Logistic Regression  | Logistic  |
-    | Squared Hinge-based Classification  | SquaredHinge |
-
+* **Loss** specifies the loss function. Currently, we only officially support "SquaredError". We will be adding support for other loss functions soon.
 * **Penalty**: The following three penalties are possible "L0", "L0L2", and "L0L1". Note: When using "L0L2" and "L0L1", the number of grid points for the parameter gamma should be specified using the parameter `Ngamma`. Moreover, for "L0L2", the maximum and minimum values of gamma should be specified using `GammaMax` and `GammaMin`, respectively. The Lambda_0 and Lambda_1 grid values are data-dependent and and are selected automatically by L0Learn.
 * **Algorithm**: The choice of the optimization algorithm can have significant effect on the quality of the solutions. Currently, we support the following two algorithms:
     * **CD**: A Coordinate Descent-type algorithm with all the tweaks and heuristics discussed in our paper.
