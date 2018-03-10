@@ -4,7 +4,7 @@ L0Learn.fit(X,y, Loss="SquaredError", Penalty="L0", Algorithm="CD", MaxSuppSize=
 ```
 * **X** is the data matrix and **y** is the response vector
 * **Loss** specifies the loss function. Currently, we only officially support "SquaredError". We will be adding support for other loss functions soon.
-* **Penalty**: The following three penalties are possible "L0", "L0L2", and "L0L1". Note: When using "L0L2" and "L0L1", the number of grid points for the parameter gamma should be specified using the parameter `Ngamma`. Moreover, for "L0L2", the maximum and minimum values of gamma should be specified using `GammaMax` and `GammaMin`, respectively. The Lambda_0 and Lambda_1 grid values are data-dependent and and are selected automatically by L0Learn.
+* **Penalty**: The following three penalties are possible "L0", "L0L2", and "L0L1". Note: When using "L0L2" and "L0L1", the number of grid points for the parameter gamma should be specified using the parameter `Ngamma`. Moreover, for "L0L2", the maximum and minimum values of gamma should be specified using `GammaMax` and `GammaMin`, respectively.
 * **Algorithm**: The choice of the optimization algorithm can have significant effect on the quality of the solutions. Currently, we support the following two algorithms:
     * **CD**: A Coordinate Descent-type algorithm with all the tweaks and heuristics discussed in our paper.
     * **CDPSI**: This algorithm combines Coordinate Descent and Local Combinatorial Search to escape weak local minima. It typically leads to higher-quality solutions compared to CD, at the cost of additional running time.  This is the CD-PSI(1) algorithm introduced in our paper. 
