@@ -100,17 +100,42 @@ The output is a sparse vector of type `dgCMatrix`. The first element in the vect
 ```R
 predict(fit,X,lambda=fit$lambda[7])
 ```
-We have demonstrated the simple case of using an L0 penalty alone. We can also run L0Learn using the L0L2 and L0L1 penalties, which typically leads to better predictive models due to the additional shrinkage. For example, to fit a model using the L0L2 penalty on the same data generated previously, we call `L0Learn.fit` with `Penalty="L0L2"` as follows:
+We have demonstrated the simple case of using an L0 penalty alone. We can also run L0Learn using the L0L2 and L0L1 penalties, which typically leads to better predictive models due to the additional shrinkage. For example, to fit a model using the L0L2 penalty for a two-dimensional grid of lambda and gamma values, we call `L0Learn.fit` with `Penalty="L0L2"` as follows:
 ```R
 fit = L0Learn.fit(X, y, Loss="SquaredError", Penalty="L0L2", NGamma = 10, GammaMin = 0.0001, GammaMax = 10, Algorithm="CD", MaxSuppSize=50)
 ```
 Note that in the above call, we set the number of `gamma` points in the grid to 10 using the `NGamma` parameter. We also specified the values for maximum and minimum values of `gamma` using `GammaMax` and `GammaMin`. L0Learn will generate a grid of 10 gamma values equi-spaced on the logarithmic scale between `GammaMax` and `GammaMin`. Similar to the case of L0, we can print a summary of the regularization path using `print(fit)`, which leads to the following output:
-
-
- We can also extract the coefficients for a specific solution in the path using 
 ```R
-coef(fit,lambda,gamma)
+         lambda        gamma suppsize
+1   0.003251690 1.000000e+01        1
+2   0.002776000 1.000000e+01        2
+3   0.002687010 1.000000e+01        3
+4   0.002577800 1.000000e+01        3
+5   0.002062240 1.000000e+01        6
+6   0.001861720 1.000000e+01        7
+7   0.001710400 1.000000e+01        8
+8   0.001644570 1.000000e+01        9
+9   0.001153900 1.000000e+01       10
+10  0.000482462 1.000000e+01       10
+11  0.000385970 1.000000e+01       12
+12  0.000374391 1.000000e+01       14
+13  0.000363159 1.000000e+01       15
+14  0.000352264 1.000000e+01       15
+15  0.000281811 1.000000e+01       19
+16  0.000273357 1.000000e+01       19
+17  0.000218686 1.000000e+01       29
+18  0.000212125 1.000000e+01       31
+19  0.000205761 1.000000e+01       35
+20  0.000199589 1.000000e+01       38
+21  0.000193601 1.000000e+01       38
+22  0.000154881 1.000000e+01       66
+23  0.010401300 2.782559e+00        1
+24  0.008879650 2.782559e+00        2
+25  0.008594990 2.782559e+00        2
+26  0.006875990 2.782559e+00        6
+27  0.005955120 2.782559e+00        7
+.
+.
+.
 ```
-where gamma
-
-On real datasets typically the L0L2 and L0L1 penalties lead to better performance, and are more robust to the presence of noise. Also, using Algorithm=CDPSI instead of Algorithm=CD can lead to significant improvements, especially when the features are highly correlated. 
+The sequence of gamma values is a member of the fit object, and it can extracted using `fit$gamma`. Moreover, in this case, the ith item in the list `fit$lambda` is the sequence of lambda values generated for at `fit$gamma[i]`. We can extract the solution(s) at a specific sequence of lambda(s) and gamma using the `coef(fit,lambda,gamma)` function. For example, the solution with index 9 in the above output can be extracted using `coef(fit,lambda=0.0011539, gamma=10)` or equivalently using `coef(fit,lambda=fit$lambda[1], gamma=fit$gamma[1])`. Similarly, predictions at a specific solution can be made using `predict(fit, newx, lambda, gamma)`. We note that the previous discussion on L0L2 also applies to L0L1 by just changing the Penalty parameter in `L0Learn.fit`. 
