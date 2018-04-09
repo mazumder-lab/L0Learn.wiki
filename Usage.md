@@ -30,8 +30,10 @@ We will use L0Learn to estimate B from the data (y,X). First we load L0Learn:
 ```R
 library(L0Learn)
 ```
-L0Learn can handle the following three different types of regularization 
+L0Learn can handle the following three types of regularization:
+
 <img src="https://github.com/hazimehh/L0Learn/blob/master/misc/regeqs.png" width = 450>
+
 We will start by fitting a simple L0 model and then proceed to the case of L0L2 and L0L1.
 ## Fitting an L0 Model
 To fit a path of solutions for the L0-regularized model with maximal support size of 50 using Algorithm CD we use the command:
