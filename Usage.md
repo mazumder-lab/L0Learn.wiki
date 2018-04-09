@@ -35,7 +35,7 @@ To fit a path of solutions for the L0-regularized model with maximal support siz
 ```R
 fit = L0Learn.fit(X, y, Loss="SquaredError", Penalty="L0", Algorithm="CD", MaxSuppSize=50)
 ```
-This will generate solutions for a sequence of Lambda values, that are chosen automatically by the algorithm. To view the sequence of Lambda values along with the associated support sizes, we use:
+This will generate solutions for a sequence of Lambda values (chosen automatically by the algorithm). To view the sequence of Lambda values along with the associated support sizes, we use:
 ```R
 print(fit)
 ```
@@ -62,7 +62,7 @@ and we get the following output:
 18 0.000284271       42
 19 0.000240881       50
 ```
-Now to print the learned vector B for a specific solution in the path, we use the function `coef(fit,lambda)` which takes the object fit as the first parameter and the value of `lambda` corresponding to the solution as the second parameter. Note that (in this example) the solution with `lambda=0.0325142` has a support size of 10. We can retrieve this solution using the `coef` function as follows:
+To print the estimated B for a particular value of lambda, we use the function `coef(fit,lambda)` which takes the object fit as the first parameter and the value of `lambda` corresponding to the solution as the second parameter. Note that (in this example) the solution with `lambda=0.0325142` has a support size of 10. We can retrieve this solution using the `coef` function as follows:
 ```R
 coef(fit,lambda=0.0325142)
 ```
@@ -95,8 +95,10 @@ V20       .
 .
 .
 ```
-The only non-zeros in the above solution are the first 10 coordinates, which are the coordinates in the true support (used to generated the data). Thus, this solution successfully recovers the true support. We can also make predictions using a specific solution in the grid using the function `predict(fit,newx,lambda)` where x is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution with `lambda=0.0325142` we call the prediction function
+The only non-zeros in the above solution are the first 10 coordinates, which are the coordinates in the true support (used to generated the data). Thus, this solution successfully recovers the true support. We can also make predictions using a specific solution in the grid using the function `predict(fit,newx,lambda)` where newx is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution with `lambda=0.0325142` we call the prediction function
 ```R
 predict(fit,X,lambda=0.0325142)
 ```
-We have demonstrated the simple case of using an L0 penalty alone. On real datasets typically the L0L2 and L0L1 penalties lead to better performance. Also, using CDPSI instead for CD for optimization can lead to significant improvements, especially when the features are highly correlated. 
+We have demonstrated the simple case of using an L0 penalty alone. 
+
+On real datasets typically the L0L2 and L0L1 penalties lead to better performance, and are more robust to the presence of noise. Also, using Algorithm=CDPSI instead of Algorithm=CD can lead to significant improvements, especially when the features are highly correlated. 
