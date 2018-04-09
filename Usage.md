@@ -140,3 +140,21 @@ Note that in the above call, we set the number of `gamma` points in the grid to 
 .
 ```
 The sequence of gamma values is a member of the fit object, and it can extracted using `fit$gamma`. Moreover, in this case, the ith item in the list `fit$lambda` is the sequence of lambda values generated for `fit$gamma[i]` --- it can be accessed using `fit$lambda[[i]]`. We can extract the solution(s) at a specific sequence of lambda(s) and gamma using the `coef(fit,lambda,gamma)` function. For example, the solution with index 9 in the above output can be extracted using `coef(fit,lambda=0.0011539, gamma=10)` or equivalently using `coef(fit,lambda=fit$lambda[[1]][9], gamma=fit$gamma[1])`. Similarly, predictions at a specific solution can be made using `predict(fit, newx, lambda, gamma)`. We note that the previous discussion on `L0L2` also applies to `L0L1` by just changing the Penalty parameter in `L0Learn.fit` to `L0L1`. 
+
+## User-specified Lambda Grids
+By default, L0Learn selects the sequence of lambda values in an efficient manner to avoid wasted computation (as close lambda values can typically lead to the same solution). Advanced users can change this default behavior and supply their own sequence of lambda values. This can be done by setting the `AutoLambda` parameter to `FALSE` and supplying the values to through the parameter `LambdaGrid`. Specifically, the value assigned to `LambdaGrid` should be a list with the same length as `NGamma` in case of L0L2/L0L1 and of length 1 in case of L0. The ith element in `LambdaGrid` is a **decreasing** sequence of lambda values to use by the ith value of gamma. For example, to fit an L0 model with the sequence of user-specified lambda values: 1, 1e-1, 1e-2, 1e-3, 1e-4, we run the following:
+```R
+UserLambda = list()
+UserLambda[[1]] = c(1, 1e-1, 1e-2, 1e-3, 1e-4)
+fit = L0Learn.fit(X, y, Loss="SquaredError", Penalty="L0", Algorithm="CD", AutoLambda=FALSE, LambdaGrid=UserLambda)
+```
+Executing `print(fit)` we get
+```R
+  lambda suppsize
+1  1e+00        0
+2  1e-01        0
+3  1e-02       10
+4  1e-03       11
+5  1e-04      129
+```
+Note that the lambda values above are the desired values. For L0L2 and L0L1 penalties, the same can be done where the LambdaGrid parameter should be assigned a list of size `NGamma` as discussed previously (unlike this case where we used a list of size 1).
