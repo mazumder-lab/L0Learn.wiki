@@ -13,8 +13,7 @@ L0Learn.fit(X,y, Loss="SquaredError", Penalty="L0", Algorithm="CD", MaxSuppSize=
 * **MaxSuppSize** specifies the maximum support size in the regularization path after which the algorithm terminates. The toolkit's internals optimize the running time based on this parameter (this choice can affect the type of optimization algorithm used). We recommend experimenting with small values first (e.g., 5% of p) as L0-regularization typically selects a small portion of the features.
 * **NLambda** is the number of Lambda grid points. Note: The actual values of Lambda are data-dependent and are computed automatically by the algorithm.
 
-## A Simple Demonstration
-
+# A Quick Start
 To demonstrate how L0Learn works we will generate the following synthetic dataset
 * A 500x1000 design matrix X with iid standard normal entries
 * A 1000x1 vector B with the first 10 entries set to 1 and the rest are zeros.
@@ -31,6 +30,7 @@ We will use L0Learn to estimate B from the data (y,X). First we load L0Learn:
 ```R
 library(L0Learn)
 ```
+## Fitting an L0 Model
 To fit a path of solutions for the L0-regularized model with maximal support size of 50 using Algorithm CD we use the command:
 ```R
 fit = L0Learn.fit(X, y, Loss="SquaredError", Penalty="L0", Algorithm="CD", MaxSuppSize=50)
@@ -100,7 +100,8 @@ The output is a sparse vector of type `dgCMatrix`. The first element in the vect
 ```R
 predict(fit,X,lambda=fit$lambda[7])
 ```
-We have demonstrated the simple case of using an L0 penalty alone. We can also run L0Learn using the L0L2 and L0L1 penalties, which typically leads to better predictive models due to the additional shrinkage. For example, to fit a model using the L0L2 penalty for a two-dimensional grid of lambda and gamma values, we call `L0Learn.fit` with `Penalty="L0L2"` as follows:
+## Fitting L0L2 and L0L1 Models
+We have demonstrated the simple case of using an L0 penalty alone. We can also run L0Learn using the L0L2 and L0L1 penalties, which typically leads to better predictive models due to the shrinkage component. For example, to fit a model using the L0L2 penalty for a two-dimensional grid of lambda and gamma values, we call `L0Learn.fit` with `Penalty="L0L2"` as follows:
 ```R
 fit = L0Learn.fit(X, y, Loss="SquaredError", Penalty="L0L2", NGamma = 10, GammaMin = 0.0001, GammaMax = 10, Algorithm="CD", MaxSuppSize=50)
 ```
