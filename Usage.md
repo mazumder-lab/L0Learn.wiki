@@ -67,7 +67,7 @@ and we get the following output:
 18 0.000284271       42
 19 0.000240881       50
 ```
-The sequence of lambda values can is a member of the fit object and can be accessed using `fit$lambda`. For example, the lambda corresponding to the first solution in the path can be retrieved using `fit$lambda[1]`.
+The sequence of lambda values is a member of the fit object and can be accessed using `fit$lambda`. For example, the lambda corresponding to the first solution in the path can be retrieved using `fit$lambda[1]`.
 To print the estimated B for a particular value of lambda, we use the function `coef(fit,lambda)` which takes the object fit as the first parameter and the value of `lambda` corresponding to the solution as the second parameter. Note that (in this example) the solution at index 7 has a support size of 10. We can retrieve this solution using the `coef` function as follows:
 ```R
 coef(fit,lambda=fit$lambda[7])
