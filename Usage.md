@@ -95,7 +95,7 @@ V20       .
 .
 .
 ```
-Note the non-zeros in the above solution are the first 10 coordinates, which are the coordinates in the true support (used to generated the data). Thus, we have successfully recovered the true support. We can also make predictions using a specific solution in the grid using the function `predict(fit,newx,lambda)` where x is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution with `lambda=0.0325142` we call the prediction function
+The only non-zeros in the above solution are the first 10 coordinates, which are the coordinates in the true support (used to generated the data). Thus, this solution successfully recovers the true support. We can also make predictions using a specific solution in the grid using the function `predict(fit,newx,lambda)` where x is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution with `lambda=0.0325142` we call the prediction function
 ```R
 predict(fit,X,lambda=0.0325142)
 ```
