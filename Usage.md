@@ -62,9 +62,10 @@ and we get the following output:
 18 0.000284271       42
 19 0.000240881       50
 ```
-To print the estimated B for a particular value of lambda, we use the function `coef(fit,lambda)` which takes the object fit as the first parameter and the value of `lambda` corresponding to the solution as the second parameter. Note that (in this example) the solution with `lambda=0.0325142` has a support size of 10. We can retrieve this solution using the `coef` function as follows:
+The sequence of lambda values can is a member of the fit object and can be accessed using `fit$lambda`. For example, the lambda corresponding to the first solution in the path can be retrieved using `fit$lambda[1]`.
+To print the estimated B for a particular value of lambda, we use the function `coef(fit,lambda)` which takes the object fit as the first parameter and the value of `lambda` corresponding to the solution as the second parameter. Note that (in this example) the solution at index 7 has a support size of 10. We can retrieve this solution using the `coef` function as follows:
 ```R
-coef(fit,lambda=0.0325142)
+coef(fit,lambda=fit$lambda[7])
 ```
 to get the following output:
 ```R
@@ -95,9 +96,9 @@ V20       .
 .
 .
 ```
-The only non-zeros in the above solution are the first 10 coordinates, which are the coordinates in the true support (used to generated the data). Thus, this solution successfully recovers the true support. We can also make predictions using a specific solution in the grid using the function `predict(fit,newx,lambda)` where newx is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution with `lambda=0.0325142` we call the prediction function
+The output is sparse vector of type `dgCMatrix`. The first element in the vector is intercept and the rest are the B coefficients. Aside from the intercept, the only non-zeros in the above solution are coordinates V1, V2, V3, ..., V10, which are the coordinates in the true support (used to generated the data). Thus, this solution successfully recovers the true support. We can also make predictions using a specific solution in the grid using the function `predict(fit,newx,lambda)` where newx is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution at index 7 we call the prediction function
 ```R
-predict(fit,X,lambda=0.0325142)
+predict(fit,X,lambda=fit$lambda[7])
 ```
 We have demonstrated the simple case of using an L0 penalty alone. 
 
