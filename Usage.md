@@ -96,10 +96,21 @@ V20       .
 .
 .
 ```
-The output is sparse vector of type `dgCMatrix`. The first element in the vector is intercept and the rest are the B coefficients. Aside from the intercept, the only non-zeros in the above solution are coordinates V1, V2, V3, ..., V10, which are the coordinates in the true support (used to generated the data). Thus, this solution successfully recovers the true support. We can also make predictions using a specific solution in the grid using the function `predict(fit,newx,lambda)` where newx is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution at index 7 we call the prediction function
+The output is a sparse vector of type `dgCMatrix`. The first element in the vector is intercept and the rest are the B coefficients. Aside from the intercept, the only non-zeros in the above solution are coordinates V1, V2, V3, ..., V10, which are the non-zero coordinates in the true support (used to generated the data). Thus, this solution successfully recovers the true support. We can also make predictions using a specific solution in the grid using the function `predict(fit,newx,lambda)` where newx is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution at index 7 we call the prediction function
 ```R
 predict(fit,X,lambda=fit$lambda[7])
 ```
-We have demonstrated the simple case of using an L0 penalty alone. 
+We have demonstrated the simple case of using an L0 penalty alone. We can also run L0Learn using the L0L2 and L0L1 penalties, which typically leads to better predictive models due to the additional shrinkage. For example, to fit a model using the L0L2 penalty on the same data generated previously, we call `L0Learn.fit` with `Penalty="L0L2"` as follows:
+```R
+fit = L0Learn.fit(X, y, Loss="SquaredError", Penalty="L0L2", NGamma = 10, GammaMin = 0.0001, GammaMax = 10, Algorithm="CD", MaxSuppSize=50)
+```
+Note that in the above call, we set the number of `gamma` points in the grid to 10 using the `NGamma` parameter. We also specified the values for maximum and minimum values of `gamma` using `GammaMax` and `GammaMin`. L0Learn will generate a grid of 10 gamma values equi-spaced on the logarithmic scale between `GammaMax` and `GammaMin`. Similar to the case of L0, we can print a summary of the regularization path using `print(fit)`, which leads to the following output:
+
+
+ We can also extract the coefficients for a specific solution in the path using 
+```R
+coef(fit,lambda,gamma)
+```
+where gamma
 
 On real datasets typically the L0L2 and L0L1 penalties lead to better performance, and are more robust to the presence of noise. Also, using Algorithm=CDPSI instead of Algorithm=CD can lead to significant improvements, especially when the features are highly correlated. 
