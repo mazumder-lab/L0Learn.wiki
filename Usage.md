@@ -1,3 +1,5 @@
+The [Reference Manual](https://github.com/hazimehh/L0Learn/blob/master/Reference_Manual.pdf) contains a detailed description of all the functions available in L0Learn. In what follows, we give a brief tour of the main functions and settings.
+
 The main function in L0Learn is the `fit` function which has the following interface and default values:
 ```R
 L0Learn.fit(X,y, Loss="SquaredError", Penalty="L0", Algorithm="CD", MaxSuppSize=100, NLambda=100)
