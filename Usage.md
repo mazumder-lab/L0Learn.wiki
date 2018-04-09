@@ -28,7 +28,7 @@ e = rnorm(500)
 y = X%*%B + e
 ```
 Our objective is to use L0Learn to recover the true vector B by examining X and y only. First we load L0Learn:
-```
+```R
 library(L0Learn)
 ```
 For this example, we are going to fit an L0-regularized model with CD and signal the algorithm to stop when the support size reaches 50. This can be done by executing:
@@ -39,11 +39,63 @@ This will generate solutions for a sequence of Lambda values. To view the path o
 ```R
 print(fit)
 ```
+and we get the following output:
+```R
+        lambda suppsize
+1  0.068285500        1
+2  0.055200200        2
+3  0.049032300        3
+4  0.040072500        6
+5  0.038602800        7
+6  0.037265300        8
+7  0.032514200       10
+8  0.001142920       11
+9  0.000821221       13
+10 0.000702287       14
+11 0.000669519       15
+12 0.000489943       17
+13 0.000412565       22
+14 0.000404252       24
+15 0.000369975       27
+16 0.000357211       31
+17 0.000331164       40
+18 0.000284271       42
+19 0.000240881       50
+```
 Now to print the learned vector B for a specific solution in the path, we use the function `coef(fit,lambda)` which takes the object fit as the first parameter and the value of `lambda` corresponding to the solution as the second parameter. Note that (in this example) the solution with `lambda=0.0325142` has a support size of 10. We can retrieve this solution using the `coef` function as follows:
 ```R
 coef(fit,lambda=0.0325142)
 ```
-We can also make predictions using a specific solution in the grid using the function `predict(fit,newx,lambda)` where x is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution with `lambda=0.0325142` we call the prediction function
+to get the following output:
+```R
+1001 x 1 sparse Matrix of class "dgCMatrix"
+                    
+Intercept 0.01052402
+V1        1.01601044
+V2        1.01830944
+V3        1.00606875
+V4        0.98309180
+V5        0.97389883
+V6        0.96148076
+V7        1.00990714
+V8        1.08535507
+V9        1.02686930
+V10       0.94235619
+V11       .         
+V12       .         
+V13       .         
+V14       .         
+V15       .         
+V16       .         
+V17       .         
+V18       .         
+V19       .         
+V20       .      
+.
+.
+.
+```
+Note the non-zeros in the above solution are the first 10 coordinates, which are the coordinates in the true support (used to generated the data). Thus, we have successfully recovered the true support. We can also make predictions using a specific solution in the grid using the function `predict(fit,newx,lambda)` where x is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution with `lambda=0.0325142` we call the prediction function
 ```R
 predict(fit,X,lambda=0.0325142)
 ```
