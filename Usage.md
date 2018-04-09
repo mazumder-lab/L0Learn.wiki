@@ -15,7 +15,7 @@ L0Learn.fit(X,y, Loss="SquaredError", Penalty="L0", Algorithm="CD", MaxSuppSize=
 
 ## A Simple Demonstration
 
-To demonstrate how L0Learn works we will generate the following dummy dataset
+To demonstrate how L0Learn works we will generate the following synthetic dataset
 * A 500x1000 design matrix X with iid standard normal entries
 * A 1000x1 vector B with the first 10 entries set to 1 and the rest are zeros.
 * A 500x1 vector e with iid standard normal entries
@@ -27,15 +27,15 @@ B = c(rep(1,10),rep(0,990))
 e = rnorm(500)
 y = X%*%B + e
 ```
-Our objective is to use L0Learn to recover the true vector B by examining X and y only. First we load L0Learn:
+We will use L0Learn to estimate B from the data (y,X). First we load L0Learn:
 ```R
 library(L0Learn)
 ```
-For this example, we are going to fit an L0-regularized model with CD and signal the algorithm to stop when the support size reaches 50. This can be done by executing:
+To fit a path of solutions for the L0-regularized model with maximal support size of 50 using Algorithm CD we use the command:
 ```R
 fit = L0Learn.fit(X, y, Loss="SquaredError", Penalty="L0", Algorithm="CD", MaxSuppSize=50)
 ```
-This will generate solutions for a sequence of Lambda values. To view the path of Lambda values along with the associated support sizes, we print a summary of the regularization path as follows:
+This will generate solutions for a sequence of Lambda values, that are chosen automatically by the algorithm. To view the sequence of Lambda values along with the associated support sizes, we use:
 ```R
 print(fit)
 ```
