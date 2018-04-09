@@ -33,16 +33,16 @@ For this example, we are going to fit an L0-regularized model with CD and signal
 ```R
 fit = L0Learn.fit(X, y, Loss="SquaredError", Penalty="L0", Algorithm="CD", MaxSuppSize=50)
 ```
-This will generate solutions for a sequence of Lambda values. To view the path of Lambda values along with the associated support sizes, we execute:
+This will generate solutions for a sequence of Lambda values. To view the path of Lambda values along with the associated support sizes, we print a summary of the regularization path as follows:
 ```R
 print(fit)
 ```
-Now to print the learned vector B for a specific solution in the path, we use the function `L0Learn.coef(fit,index)` which takes the object fit as the first parameter and the index of the solution in the path as the second parameter. Note that (in this example) the solution at index 7 has a support of size 10. We can print this solution as follows
+Now to print the learned vector B for a specific solution in the path, we use the function `coef(fit,lambda)` which takes the object fit as the first parameter and the value of `lambda` corresponding to the solution as the second parameter. Note that (in this example) the solution with `lambda=0.0325142` has a support size of 10. We can retrieve this solution using the `coef` function as follows:
 ```R
-print(L0Learn.coef(fit,7))
+coef(fit,lambda=0.0325142)
 ```
-This prints the non-zero coefficients along with the intercept term. We can also make predictions using a specific solution in the grid using the `L0Learn.predict(fit,x,index)` where x is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution at index 7 we call the prediction function
+We can also make predictions using a specific solution in the grid using the function `predict(fit,newx,lambda)` where x is a testing sample (vector or matrix). For example, to predict the response for the samples in the data matrix X using the solution with `lambda=0.0325142` we call the prediction function
 ```R
-L0Learn.predict(fit,X,7)
+predict(fit,X,lambda=0.0325142)
 ```
 We have demonstrated the simple case of using an L0 penalty alone. On real datasets typically the L0L2 and L0L1 penalties lead to better performance. Also, using CDPSI instead for CD for optimization can lead to significant improvements, especially when the features are highly correlated. 
