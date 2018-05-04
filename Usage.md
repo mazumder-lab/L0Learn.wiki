@@ -168,7 +168,7 @@ Running `print(fit)` we get
 Note that the lambda values above are the desired values. For L0L2 and L0L1 penalties, the same can be done where the LambdaGrid parameter should be assigned a list of size `NGamma` as discussed previously (unlike this case where we used a list of size 1).
 
 ## Cross-validation
-We will demonstrate how to use K-fold cross-validation (CV) to select the optimal values for tuning parameters `lambda` and `gamma`. To perform CV, we call the `L0Learn.cvfit` function, which takes the same parameters as `L0Learn.fit`, in addition to the number of folds using the `Nfolds` parameter and a seed value using the `Seed` parameter to get reproducible results (as the function randomly shuffles the data before performing CV). 
+We will demonstrate how to use K-fold cross-validation (CV) to select the optimal values of the tuning parameters `lambda` and `gamma`. To perform CV, we call the `L0Learn.cvfit` function, which takes the same parameters as `L0Learn.fit`, in addition to the number of folds using the `Nfolds` parameter and a seed value using the `Seed` parameter (this is used when randomly shuffling the data before performing CV). 
 
 For example, to perform 5-fold CV using the `L0L2` penalty (over a range of 5 `gamma` values), we run:
 ```R
