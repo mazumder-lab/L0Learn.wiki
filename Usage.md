@@ -166,3 +166,68 @@ Running `print(fit)` we get
 5  1e-04      129
 ```
 Note that the lambda values above are the desired values. For L0L2 and L0L1 penalties, the same can be done where the LambdaGrid parameter should be assigned a list of size `NGamma` as discussed previously (unlike this case where we used a list of size 1).
+
+## Cross-validation
+We will demonstrate how to use K-fold cross-validation (CV) to select the optimal values for tuning parameters `lambda` and `gamma`. To perform CV, we call the `L0Learn.cvfit` function, which takes the same parameters as `L0Learn.fit`, in addition to the number of folds using the `Nfolds` parameter and a seed value using the `Seed` parameter to get reproducible results (as the function randomly shuffles the data before performing CV). 
+
+For example, to perform 5-fold CV using the `L0L2` penalty (over a range of 5 `gamma` values), we run:
+```R
+cvfit = L0Learn.cvfit(X, y, Nfolds=5, Seed=1, Loss="SquaredError", Penalty="L0L2", NGamma=5, GammaMin=0.0001, GammaMax=0.1, Algorithm="CD", MaxSuppSize=50)
+```
+The cross-validation errors can be accessed using the `cvmeans` attribute of `cvfit`: `cvfit$cvmeans` is a list where the ith element, `cvfit$cvmeans[[i]]`, stores the cross-validation errors for the ith value of gamma (`cvfit$gamma[i]`). To find the minimum cross-validation error for every `gamma`, we call the `min` function for every element in the list `cvfit$cvmeans`, as follows
+```R
+lapply(cvfit$cvmeans, min)
+```
+This leads to the following output:
+```R
+[[1]]
+[1] 1.13005
+
+[[2]]
+[1] 1.000699
+
+[[3]]
+[1] 0.9900166
+
+[[4]]
+[1] 0.9899542
+
+[[5]]
+[1] 0.9900055
+```
+The above output indicates that the 4th value of gamma achieves the lowest CV error (`=0.9899542`). We can plot the CV errors against `log(lambda)` for the 4th value of gamma, i.e., `gamma = cvfit$gamma[4]`, using:
+```R
+plot(cvfit, gamma= cvfit$gamma[4])
+```
+which generates:
+![](https://github.com/hazimehh/L0Learn/blob/master/misc/CV-Plot.png)
+
+To extract the optimal `lambda` (i.e., the one with minimum CV error) in this plot: 
+```R
+GammaIndex = 4 # The index of the optimal gamma
+OptimalIndex = which.min(cvfit$cvmeans[[GammaIndex]])
+OptimalLambda = cvfit$lambda[[GammaIndex]][OptimalIndex]
+```
+To print the solution corresponding to the optimal gamma/lambda pair:
+```R
+coef(cvfit, lambda=OptimalLambda, gamma=fit$gamma[4])
+```
+which leads to the following output:
+```R
+1001 x 1 sparse Matrix of class "dgCMatrix"
+                    
+Intercept 0.01044999
+V1        1.01472609
+V2        1.01711151
+V3        1.00494628
+V4        0.98208007
+V5        0.97274702
+V6        0.96057358
+V7        1.00895158
+V8        1.08392095
+V9        1.02580618
+V10       0.94108163
+V11       .         
+V12       . 
+```
+The optimal solution (above) selected by cross-validation correctly recovers the true vector of coefficients used to generated the model. Finally, we note that if the penalty is `L0` (instead of `L0L2`), then `cvfit$cvmeans` will be a sequence cross-validation errors, where `cvfit$cvmeans[i]` corresponds to `cvfit$lamnbda[i]`.
