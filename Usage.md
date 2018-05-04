@@ -210,7 +210,7 @@ OptimalLambda = cvfit$lambda[[GammaIndex]][OptimalIndex]
 ```
 To print the solution corresponding to the optimal gamma/lambda pair:
 ```R
-coef(cvfit, lambda=OptimalLambda, gamma=fit$gamma[4])
+coef(cvfit, lambda=OptimalLambda, gamma=cvfit$gamma[4])
 ```
 which leads to the following output:
 ```R
