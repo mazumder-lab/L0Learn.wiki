@@ -230,4 +230,4 @@ V10       0.94108163
 V11       .         
 V12       . 
 ```
-The optimal solution (above) selected by cross-validation correctly recovers the true vector of coefficients used to generated the model. Finally, we note that if the penalty is `L0` (instead of `L0L2`), then `cvfit$cvmeans` will be a sequence cross-validation errors, where `cvfit$cvmeans[i]` corresponds to `cvfit$lamnbda[i]`.
+The optimal solution (above) selected by cross-validation correctly recovers the true vector of coefficients used to generated the model. Finally, we note that if the penalty is `L0` (instead of `L0L2`), then `cvfit$cvmeans` will be a sequence cross-validation errors, where `cvfit$cvmeans[i]` corresponds to `cvfit$lamnbda[i]` (refer to the [Reference Manual](https://github.com/hazimehh/L0Learn/raw/master/Reference_Manual.pdf) for more details).
